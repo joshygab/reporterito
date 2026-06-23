@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17091d">
+  <meta name="description" content="Un pequeño Tamagotchi romántico para cuidar al reporterito.">
+  <title>Tamagotchi del Reporterito</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-mood="tranquilo">
+  <div class="sky-effects" id="skyEffects" aria-hidden="true"></div>
+
+  <main class="page-shell">
+    <header class="hero">
+      <p class="eyebrow">DEPARTAMENTO DE AMOR · UNIDAD 01</p>
+      <h1>Tamagotchi del<br><span>Reporterito</span></h1>
+      <p>Bienvenida, Directiva. El reporterito necesita amor para sobrevivir el día.</p>
+    </header>
+
+    <section class="console" aria-label="Consola del reporterito">
+      <div class="console-top">
+        <span class="brand">RPT-LOVE</span>
+        <span class="speaker" aria-hidden="true">••••••</span>
+        <span class="power"><i></i> ONLINE</span>
+      </div>
+
+      <div class="screen-frame">
+        <div class="screen" id="screen">
+          <div class="weather-layer" id="weatherLayer" aria-hidden="true"></div>
+          <div class="screen-hud">
+            <span id="clock">--:--</span>
+            <span id="dayCounter">DÍA 1</span>
+            <span>♥ <b id="loveLevel">63</b>%</span>
+          </div>
+
+          <div class="pet-zone">
+            <div class="status-chip" id="statusChip">TRANQUILO</div>
+            <button class="pet" id="pet" aria-label="Reporterito pixelado. Tócalo para consentirlo.">
+              <span class="pet-shadow"></span>
+              <span class="pixel-hair"></span>
+              <span class="pixel-ear left"></span><span class="pixel-ear right"></span>
+              <span class="pixel-face"><i class="eye left"></i><i class="eye right"></i><i class="mouth"></i></span>
+              <span class="pixel-body"><i class="tie"></i></span>
+              <span class="pixel-arm left"></span><span class="pixel-arm right"></span>
+              <span class="pixel-leg left"></span><span class="pixel-leg right"></span>
+              <span class="press-card">PRENSA</span>
+            </button>
+          </div>
+
+          <div class="dialogue" aria-live="polite">
+            <span class="dialogue-caret">▶</span>
+            <p id="moodMessage">Todo tranquilo en el departamento de amor.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-panel" id="statusPanel" aria-label="Barras de estado"></div>
+
+      <div class="actions" aria-label="Acciones de cuidado">
+        <button data-action="hug"><span>🫂</span>Darle abrazo</button>
+        <button data-action="message"><span>💬</span>Mandarle mensaje</button>
+        <button data-action="love"><span>💘</span>Decirle te amo</button>
+        <button data-action="piojito"><span>✨</span>Dar piojito</button>
+        <button data-action="visit"><span>🚪</span>Visita de la directiva</button>
+        <button data-action="burger"><span>🍔</span>Mandar hamburguesa</button>
+        <button data-action="reward" id="rewardButton" class="reward-button hidden"><span>🎁</span>Abrir recompensa</button>
+      </div>
+
+      <div class="console-footer">
+        <span>HECHO CON ♥ PARA LA DIRECTIVA</span>
+        <button id="helpButton" class="tiny-button">?</button>
+      </div>
+    </section>
+
+    <section class="achievements-section">
+      <div>
+        <p class="eyebrow">ARCHIVO CONFIDENCIAL</p>
+        <h2>Logros de la directiva</h2>
+      </div>
+      <div class="achievement-grid" id="achievementGrid"></div>
+    </section>
+
+    <footer>El amor se guarda automáticamente en esta consola · v1.0</footer>
+  </main>
+
+  <div class="modal-backdrop hidden" id="eventModal" role="dialog" aria-modal="true" aria-labelledby="eventTitle">
+    <article class="modal-card event-card">
+      <span class="modal-icon" id="eventIcon">!</span>
+      <p class="eyebrow">EVENTO INESPERADO</p>
+      <h2 id="eventTitle">Atención</h2>
+      <p id="eventText"></p>
+      <div class="modal-actions" id="eventActions"></div>
+    </article>
+  </div>
+
+  <div class="modal-backdrop hidden" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+    <article class="modal-card letter-card">
+      <button class="close-modal" data-close="letterModal" aria-label="Cerrar">×</button>
+      <div class="letter-stamp">♥</div>
+      <p class="eyebrow">DOCUMENTO ULTRASECRETO</p>
+      <h2 id="letterTitle">Para mi reporterito</h2>
+      <p id="letterText"></p>
+      <p class="signature">— La Directiva</p>
+    </article>
+  </div>
+
+  <div class="modal-backdrop hidden" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <article class="modal-card manual-card">
+      <button class="close-modal" data-close="helpModal" aria-label="Cerrar">×</button>
+      <p class="eyebrow">MANUAL DE EMERGENCIA</p>
+      <h2 id="helpTitle">Cómo cuidar al reporterito</h2>
+      <p>Sus barras bajan con el tiempo. Dale amor, mensajes, comida y piojito para que sobreviva el día. Los eventos aparecen solos y el progreso queda guardado.</p>
+      <p class="tiny-hint">Dato clasificado: tocar varias veces al reporterito puede ponerlo nervioso…</p>
+    </article>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <div class="heart-burst" id="heartBurst" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
